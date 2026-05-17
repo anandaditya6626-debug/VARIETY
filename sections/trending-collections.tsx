@@ -67,13 +67,15 @@ export function TrendingCollections() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
                 {/* Tag badge */}
-                <div className="absolute left-3 top-3">
-                  <span
-                    className={`inline-block rounded-full px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white shadow-lg ${tagColors[product.tag] ?? "bg-[#781e2a]"}`}
-                  >
-                    {product.tag}
-                  </span>
-                </div>
+                {product.tag && (
+                  <div className="absolute left-3 top-3">
+                    <span
+                      className={`inline-block rounded-full px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white shadow-lg ${tagColors[product.tag || ""] ?? "bg-[#781e2a]"}`}
+                    >
+                      {product.tag}
+                    </span>
+                  </div>
+                )}
 
                 {/* Category badge */}
                 <div className="absolute right-3 bottom-3">
